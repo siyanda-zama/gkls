@@ -1,0 +1,82 @@
+{
+  "name": "GKLS - Global Kingdom Leadership Summit",
+  "short_name": "GKLS",
+  "description": "Leadership, Mentoring & Succession - The premier Kingdom leadership conference powered by FCA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a3e",
+  "theme_color": "#1400FF",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/gkls-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/gkls-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AR Navigation",
+      "short_name": "Navigate",
+      "description": "Launch AR venue navigation",
+      "url": "/?tab=ar-nav",
+      "icons": [{ "src": "/gkls-logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Networking",
+      "short_name": "Network",
+      "description": "Connect with delegates",
+      "url": "/?tab=networking",
+      "icons": [{ "src": "/gkls-logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Live Sessions",
+      "short_name": "Live",
+      "description": "Watch live streaming sessions",
+      "url": "/?tab=streaming",
+      "icons": [{ "src": "/gkls-logo.png", "sizes": "192x192" }]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/screenshot-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "features": [
+    "AR Navigation",
+    "Live Streaming",
+    "Offline Access",
+    "QR Code Scanning",
+    "Real-time Networking"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next build:*)",
+      "Bash(node_modules/.bin/next build)",
+      "Bash(dir:*)",
+      "Bash(npm install)",
+      "Bash(./node_modules/.bin/next build)",
+      "WebSearch",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout /t 1)",
+      "mcp__filesystem__list_directory",
+      "mcp__filesystem__directory_tree",
+      "Bash(npx next dev --port 3000)",
+      "Bash(timeout:*)",
+      "Bash(curl:*)",
+      "Bash(taskkill:*)",
+      "Bash(ping:*)",
+      "Bash(netstat:*)",
+      "Bash(cmd /c \"taskkill /F /PID 17312\")",
+      "Bash(cmd /c \"netstat -ano | findstr :3000\")",
+      "Bash(powershell -Command:*)",
+      "Bash(gh auth:*)",
+      "Bash(cd:*)"
+    ]
+  }
+}
