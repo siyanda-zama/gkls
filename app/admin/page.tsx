@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import {
   Users, Ticket, TrendingUp, Calendar, Loader2, ArrowRight,
   BarChart3, PieChart, Activity, Clock, Download, Mail,
@@ -25,6 +27,13 @@ export default function AdminPage() {
   const [registrations, setRegistrations] = useState<Registration[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [lastRefresh, setLastRefresh] = useState<Date>(new Date())
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [password, setPassword] = useState("")
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   useEffect(() => {
     fetchRegistrations()
@@ -105,6 +114,52 @@ export default function AdminPage() {
     Speaker: "bg-orange-500"
   }
 
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (password === "GKLS_2026") {
+      setIsAuthenticated(true)
+    } else {
+      alert("Incorrect password")
+      setPassword("")
+    }
+  }
+
+  // Password protection screen
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen header-gradient flex items-center justify-center p-6">
+        <Card className="max-w-md w-full p-8">
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary/10 flex items-center justify-center">
+              <Target className="w-8 h-8 text-primary" />
+            </div>
+            <CardTitle className="text-2xl">Admin Portal</CardTitle>
+            <CardDescription>Enter password to access organizer dashboard</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter admin password"
+                  className="h-12"
+                  autoFocus
+                />
+              </div>
+              <Button type="submit" className="w-full h-12">
+                Access Dashboard
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[var(--primary)]/[0.03] via-[var(--background)] to-[var(--accent)]/[0.02]">
       {/* Header */}
@@ -144,7 +199,7 @@ export default function AdminPage() {
               <span className="text-white text-sm">Live Dashboard</span>
             </div>
             <div className="text-xs text-white/70">
-              Last updated: {lastRefresh.toLocaleTimeString()}
+              Last updated: {isMounted ? lastRefresh.toLocaleTimeString() : '--:--:--'}
             </div>
           </div>
         </div>

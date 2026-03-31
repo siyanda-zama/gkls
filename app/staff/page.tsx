@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import {
   Users, Mail, Phone, Building, Loader2, Search, Download,
   Filter, Calendar, Clock, UserCheck, RefreshCw, FileSpreadsheet
@@ -29,6 +30,13 @@ export default function StaffPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [filterTicketType, setFilterTicketType] = useState<string>("all")
   const [lastRefresh, setLastRefresh] = useState<Date>(new Date())
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [password, setPassword] = useState("")
+  const [isMounted, setIsMounted] = useState(false)
+
+  useEffect(() => {
+    setIsMounted(true)
+  }, [])
 
   useEffect(() => {
     fetchRegistrations()
@@ -104,6 +112,52 @@ export default function StaffPage() {
     return acc
   }, {} as Record<string, number>)
 
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (password === "GKLS_2026") {
+      setIsAuthenticated(true)
+    } else {
+      alert("Incorrect password")
+      setPassword("")
+    }
+  }
+
+  // Password protection screen
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen header-gradient flex items-center justify-center p-6">
+        <Card className="max-w-md w-full p-8">
+          <CardHeader className="text-center">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-chart-2/10 flex items-center justify-center">
+              <UserCheck className="w-8 h-8 text-chart-2" />
+            </div>
+            <CardTitle className="text-2xl">Staff Portal</CardTitle>
+            <CardDescription>Enter password to access registration management</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter staff password"
+                  className="h-12"
+                  autoFocus
+                />
+              </div>
+              <Button type="submit" className="w-full h-12">
+                Access Portal
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[var(--accent)]/[0.03] via-[var(--background)] to-[var(--primary)]/[0.02]">
       {/* Header */}
@@ -166,7 +220,7 @@ export default function StaffPage() {
                 </CardTitle>
                 <CardDescription className="flex items-center gap-2 mt-1">
                   <Clock className="w-3 h-3" />
-                  Last updated: {lastRefresh.toLocaleTimeString()}
+                  Last updated: {isMounted ? lastRefresh.toLocaleTimeString() : '--:--:--'}
                 </CardDescription>
               </div>
               <Button onClick={exportToCSV} className="w-full md:w-auto">

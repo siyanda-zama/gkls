@@ -36,7 +36,11 @@
       "Bash(git add app/ lib/ data/)",
       "Bash(git commit -m \"$(cat <<''EOF''\nRefactor: MVP registration-only system with local JSON storage\n\n- Implement registration form on homepage with ticket type selection\n- Add local JSON database with in-memory fallback for Vercel deployment\n- Create staff portal (/staff) for viewing detailed registrations\n- Create admin dashboard (/admin) with statistics and coming soon features\n- Hide unused features (AR, analytics, payments) for future releases\n- Maintain existing UI/UX styling and branding\n- API routes for registration submission and data retrieval\n- Duplicate email validation\n- Ready for immediate Vercel deployment\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
       "Bash(git push origin development)",
-      "Bash(git add -A)"
+      "Bash(git add -A)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nEnhance: Professional Staff & Admin portals + Restoration guide\n\nStaff Portal Enhancements:\n- Advanced search and filtering by name, email, phone, organization\n- Real-time ticket type filtering with badges\n- CSV export functionality for registrations\n- Live statistics in header (total, ticket breakdown)\n- Numbered registration cards with hover effects\n- Refresh button for real-time updates\n- Professional UI with improved layout and spacing\n\nAdmin Dashboard Enhancements:\n- Real-time analytics with 4 key metric cards (gradient backgrounds)\n- 7-day registration timeline with progress bars\n- Ticket distribution breakdown with percentages\n- 24-hour growth tracking\n- Unique organization counter\n- Quick actions panel with link to staff portal\n- \"Coming Soon\" features showcase (6 major features)\n- Live dashboard indicator with pulse animation\n- System info footer\n\nOther Improvements:\n- Removed staff/admin portal links from public registration page\n- Added comprehensive restoration guide (RESTORE_FULL_APP.md)\n- Improved mobile responsiveness across all portals\n- Enhanced card layouts and visual hierarchy\n\nDocumentation:\n- Complete git-based restoration instructions\n- Manual restoration steps included\n- Emergency restoration commands provided\n- Troubleshooting guide for common issues\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(lsof -ti:3000)",
+      "Bash(xargs kill -9)"
     ]
   }
 }
