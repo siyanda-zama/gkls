@@ -247,13 +247,6 @@ export default function RegistrationPage() {
               )}
             </Button>
           </form>
-
-          {/* Staff/Admin Links */}
-          <div className="mt-8 text-center space-x-4 text-sm">
-            <a href="/staff" className="text-primary hover:underline">Staff Portal</a>
-            <span className="text-muted-foreground">•</span>
-            <a href="/admin" className="text-primary hover:underline">Organizer Dashboard</a>
-          </div>
         </div>
       </div>
     </div>

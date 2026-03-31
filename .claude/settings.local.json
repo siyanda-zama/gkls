@@ -23,7 +23,20 @@
       "Bash(cmd /c \"netstat -ano | findstr :3000\")",
       "Bash(powershell -Command:*)",
       "Bash(gh auth:*)",
-      "Bash(cd:*)"
+      "Bash(cd:*)",
+      "Bash(vercel:*)",
+      "Bash(git config user.name)",
+      "Bash(git config user.email)",
+      "Bash(./node_modules/.bin/next dev)",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(npx next dev)",
+      "Bash(node node_modules/next/dist/bin/next dev)",
+      "Bash(mkdir -p /Users/siyandazama/Documents/work-projects:files/satnac-main/data)",
+      "Bash(mkdir -p /Users/siyandazama/Documents/work-projects:files/satnac-main/lib)",
+      "Bash(git add app/ lib/ data/)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nRefactor: MVP registration-only system with local JSON storage\n\n- Implement registration form on homepage with ticket type selection\n- Add local JSON database with in-memory fallback for Vercel deployment\n- Create staff portal (/staff) for viewing detailed registrations\n- Create admin dashboard (/admin) with statistics and coming soon features\n- Hide unused features (AR, analytics, payments) for future releases\n- Maintain existing UI/UX styling and branding\n- API routes for registration submission and data retrieval\n- Duplicate email validation\n- Ready for immediate Vercel deployment\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push origin development)",
+      "Bash(git add -A)"
     ]
   }
 }
